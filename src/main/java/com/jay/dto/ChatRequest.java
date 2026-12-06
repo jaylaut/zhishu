@@ -17,8 +17,22 @@ public record ChatRequest(
         Boolean stream,
         Double temperature,
         @JsonProperty("max_tokens") Integer maxTokens,
-        @JsonProperty("response_format") ResponseFormat responseFormat
+        @JsonProperty("response_format") ResponseFormat responseFormat,
+        List<Tool> tools
         ) {
 
     public record ResponseFormat(String type){}
+
+    /**
+     * 不带工具的请求
+     */
+    public ChatRequest(String model,
+                       List<ChatMessage> messages,
+                       Boolean stream,
+                       Double temperature,
+                       Integer maxTokens,
+                       ResponseFormat responseFormat
+                       ){
+        this(model,messages,stream,temperature,maxTokens,responseFormat,null);
+    }
 }
